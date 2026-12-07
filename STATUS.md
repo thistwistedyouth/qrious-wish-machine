@@ -10,7 +10,7 @@ The booth works at `public/booth.html` with the real cards and the real shelf:
 - 28 of Clive's songs on the golden list.
 - Everything is laid out, numbered, for Clive to read at `public/cards-to-check.html`.
 
-NOTHING IS LIVE YET: the server refuses the upload's login (see Known issues). The host's own "brand new" page is still what the address shows.
+THE UPLOAD WORKS NOW, BUT LANDS ONE FOLDER TOO DEEP. The booth is live and walked at https://theqriouswishmachine.com/public_html/booth.html and the reading page at https://theqriouswishmachine.com/public_html/cards-to-check.html. The front address still shows the host's "brand new" page until the `FTP_FOLDER` setting is changed (see Waiting for Clive).
 
 ## Next
 
@@ -19,7 +19,7 @@ NOTHING IS LIVE YET: the server refuses the upload's login (see Known issues). T
 
 ## Waiting for Clive
 
-- THE UPLOAD'S LOGIN: re-enter `FTP_USERNAME` and `FTP_PASSWORD` in the repo's settings on GitHub (Settings, Secrets and variables, Actions), and check FTP is unlocked at the host. Then "Run workflow" on the Actions page puts everything live.
+- THE UPLOAD'S FOLDER: on GitHub (the repo, then Settings, Secrets and variables, Actions), change `FTP_FOLDER` to `./` and then "Run workflow" on the Actions page. After that, delete the stray `public_html` folder inside the site at the host's file manager.
 - THE STOP CHECKLIST: open the booth on a phone, read `cards-to-check.html`, reply "go" or changes by number.
 - To confirm: the 46 songs (G1 to G46), and the "decided for you" list (D1 to D21), both on `cards-to-check.html`.
 
@@ -29,7 +29,7 @@ Change it in `tools/shelf/build_spec.py`, then run the builder (see `tools/shelf
 
 ## Known issues
 
-- THE UPLOAD IS REFUSED: "FTP login refused" on every save since leg 1 (7 Dec 2026). The quick round passes; the server turns the login away.
+- THE UPLOAD LANDS IN `/public_html/` inside the site (7 Dec 2026): the `FTP_FOLDER` setting names a folder the login is already inside. The login itself is fixed.
 - THE PADLOCK is now in place (checked later on 7 Dec 2026). No longer an issue.
 - The live read at the end of the upload may say "not seen yet" while the name and its padlock are new. It never fails the run.
 - If the host's own holding page still shows after an upload, the upload went to the wrong folder: check the `FTP_FOLDER` entry.
