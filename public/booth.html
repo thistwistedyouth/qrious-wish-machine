@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build" content="BUILD_ID">
+<meta name="robots" content="noindex">
+<title>The Qrious Wish Machine - one wish at a time</title>
+<meta name="description" content="A fortune-teller booth for the wish you have never said out loud. Type it, pull the lever, take your card. Your wish never leaves your screen. Nothing is kept.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.needs-js { display: none !important; }</style></noscript>
+</head>
+<body class="machine">
+<a class="skip" href="#wish">Skip to the wish slot</a>
+
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-microbook" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.4 9.5 4.4 12 6c2.5-1.6 5.5-1.6 8-.5v13c-2.5-1.1-5.5-1.1-8 .5-2.5-1.6-5.5-1.6-8-.5z M12 6v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+  <symbol id="i-song" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-episode" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0 M12 17.500V21 M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/></symbol>
+</svg>
+
+<main class="stage stage-machine">
+  <section class="booth" id="booth" aria-labelledby="name">
+    <header class="marquee">
+      <p class="marquee-over">The Department presents</p>
+      <h1 id="name">The Qrious Wish Machine <small>one wish at a time</small></h1>
+      <div class="bulbs" aria-hidden="true"></div>
+    </header>
+
+    <div class="window" id="window" aria-hidden="true">
+      <svg class="ball" viewBox="0 0 200 150" focusable="false">
+        <defs>
+          <radialGradient id="glass" cx="42%" cy="34%" r="70%">
+            <stop offset="0" stop-color="#e9fffb"/>
+            <stop offset=".28" stop-color="#8fe9dc"/>
+            <stop offset=".62" stop-color="#3f7f93"/>
+            <stop offset="1" stop-color="#1a2440"/>
+          </radialGradient>
+          <linearGradient id="brassy" x1="0" x2="1">
+            <stop offset="0" stop-color="#7a5c1e"/>
+            <stop offset=".5" stop-color="#f3dc93"/>
+            <stop offset="1" stop-color="#7a5c1e"/>
+          </linearGradient>
+        </defs>
+        <ellipse class="ball-halo" cx="100" cy="72" rx="62" ry="58" fill="#86ead9" opacity=".12"/>
+        <path d="M62 132h76l-9-17H71z" fill="url(#brassy)"/>
+        <rect x="56" y="131" width="88" height="8" rx="3" fill="url(#brassy)"/>
+        <circle cx="100" cy="72" r="46" fill="url(#glass)"/>
+        <g class="ball-mist" fill="none" stroke="#f1fffc" stroke-linecap="round">
+          <path d="M72 84c10-16 30-18 40-6s18 6 20-6" stroke-width="2.2" opacity=".55"/>
+          <path d="M78 62c8-8 20-8 28 0s16 6 22-2" stroke-width="1.6" opacity=".4"/>
+          <path d="M84 98c8 5 20 5 30-2" stroke-width="1.6" opacity=".35"/>
+        </g>
+        <ellipse cx="84" cy="50" rx="13" ry="7" fill="#fff" opacity=".5" transform="rotate(-28 84 50)"/>
+        <g class="ball-stars" fill="#fff6d6">
+          <circle cx="24" cy="38" r="1.4"/><circle cx="172" cy="30" r="1.2"/><circle cx="182" cy="92" r="1.5"/><circle cx="18" cy="100" r="1.1"/><circle cx="40" cy="70" r="1"/><circle cx="160" cy="64" r="1"/>
+        </g>
+      </svg>
+      <div class="curtain curtain-l"></div>
+      <div class="curtain curtain-r"></div>
+      <div class="valance"></div>
+    </div>
+
+    <div class="desk needs-js">
+      <p class="promise" id="promise">Your wish never leaves this screen. Nothing is kept.</p>
+      <label class="slot-label" for="wish">Type one wish into the slot</label>
+      <div class="slot">
+        <input id="wish" type="text" maxlength="140" autocomplete="off" spellcheck="true" enterkeyhint="go" aria-describedby="promise count" placeholder="I wish...">
+      </div>
+      <p class="count" id="count">Up to 140 characters.</p>
+      <div class="pull">
+        <button type="button" class="pull-button" id="pull">Pull the lever</button>
+        <span class="lever" id="lever" aria-hidden="true"><span class="lever-track"></span><span class="lever-arm"><span class="lever-knob"></span></span></span>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <div class="desk-foot">
+        <button type="button" class="sound" id="sound" aria-pressed="false" hidden>Sound: off</button>
+      </div>
+    </div>
+
+    <div class="card-slot" aria-hidden="true"><span>Cards</span></div>
+  </section>
+
+  <div class="tray">
+    <div class="out needs-js" id="out" aria-live="polite" aria-atomic="true"></div>
+    <p class="tray-hint needs-js" id="tray-hint">Your card will be printed here.</p>
+
+    <noscript>
+      <div class="paper card">
+        <p class="ref">Notice W-002 &middot; scripts are switched off</p>
+        <p class="fortune">The lever needs scripts to move, and yours are switched off. The Department respects a locked door.</p>
+        <p>The booth can still hand you one card. Here it is:</p>
+        <p class="fortune">A wish is a map with only the destination drawn. You are allowed to pencil in one road.</p>
+        <p class="door-label">Your reading continues:</p>
+        <p><a href="https://lineswiper.com/">LineSwiper</a>, the reading room: small books you can read in a few minutes.</p>
+        <p class="smallprint">This fortune is non-binding. The Department accepts no liability for doors you then walk through.</p>
+      </div>
+    </noscript>
+  </div>
+
+  <section class="rooms" id="rooms" aria-labelledby="rooms-title">
+    <h2 id="rooms-title">Other rooms in this building</h2>
+    <p class="rooms-over">Department directory. All doors are unlocked.</p>
+    <ul>
+      <li><a href="https://lineswiper.com/">LineSwiper</a> <span>The reading room. Small books you swipe through in a few minutes.</span></li>
+      <li><a href="https://qrioustherapy.com/">Qrious Therapy</a> <span>The observatory. Videos, words and games for anyone tired of running the same loop.</span></li>
+      <li><a href="https://flybywords.com/">Fly By Words</a> <span>The projection room. Moving pictures that follow your music.</span></li>
+      <li><a href="https://reflectivedating.com/">Reflective Dating</a> <span>The mirror room. Not a dating site. A reflective one.</span></li>
+      <li><a href="https://breakingmyaddictions.com/">Breaking My Addictions</a> <span>The long corridor. Living with more choice and possibility.</span></li>
+      <li><a href="https://time2levelup.co.uk/">Time 2 Level Up</a> <span>The stairwell. A site for change.</span></li>
+      <li><a href="https://yourtime2talk.org/">Time 2 Talk</a> <span>The meeting room. A men's mental health group in Derby, and beyond.</span></li>
+      <li><a href="https://qriousbee.com/">Qrious Bee</a> <span>The garden. A small world for the curious.</span></li>
+      <li><a href="https://qriousthreads.com/">Qrious Threads</a> <span>The Certified Reality Distortion Bureau. Official investigations.</span></li>
+      <li><a href="https://qriouscoding.com/">Qrious Coding</a> <span>The workshop. How to build real things with a plan and a relay of AI sessions.</span></li>
+      <li><a href="https://qriousidealauncher.com/">Qrious Idea Launcher</a> <span>The launch pad. From one sentence to a live site.</span></li>
+      <li><a href="https://codingforhumanity.com/">Coding for Humanity</a> <span>The pledge desk. Code should give back more than it takes.</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>No cookies. No tracking. Nothing loaded from anywhere else. No AI was woken to answer you.</p>
+  <p>A small machine by Clive Wilson.</p>
+</footer>
+
+<script src="switches.js"></script>
+<script src="gate.js"></script>
+<script src="cards.js"></script>
+<script src="shelf.js"></script>
+<script src="machine.js"></script>
+<script src="booth.js"></script>
+</body>
+</html>

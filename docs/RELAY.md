@@ -18,9 +18,9 @@ PARK, DO NOT STOP: what cannot be settled becomes a card in the brief and in `ST
 
 | Leg | What | Brief | State |
 |---|---|---|---|
-| 1 | The contract and the door | `docs/steps/01-the-contract-and-the-door.md` | DONE, 7 Dec 2026 |
-| 2 | The booth and the safety gate (SAFE) | `docs/steps/02-the-booth-and-the-safety-gate.md` | next |
-| 3 | The shelf, the songs and the cards. THEN THE ONE STOP | `docs/steps/03-the-shelf-the-songs-and-the-cards.md` | waiting |
+| 1 | The contract and the door | `docs/steps/01-the-contract-and-the-door.md` | DONE, 7 Dec 2026 (saved; not live, see card 2) |
+| 2 | The booth and the safety gate (SAFE) | `docs/steps/02-the-booth-and-the-safety-gate.md` | DONE, 7 Dec 2026 (built and walked on a local copy; not live, see card 2) |
+| 3 | The shelf, the songs and the cards. THEN THE ONE STOP | `docs/steps/03-the-shelf-the-songs-and-the-cards.md` | next |
 | 4 | Open the booth, after Clive's reply | `docs/steps/04-open-the-booth.md` | waiting |
 
 ### The baton for relay 1
@@ -33,3 +33,4 @@ PARK, DO NOT STOP: what cannot be settled becomes a card in the brief and in `ST
 ### Cards (parked, for the one list at the end)
 
 1. THE PADLOCK. On 7 Dec 2026 the server answered https://theqriouswishmachine.com/ with the host's own certificate, not one for this name, so a browser may warn before it opens the site. It is a setting at the host (the free SSL certificate for the new name), not a file in this project. Clive's to switch on or wait for.
+2. THE UPLOAD IS REFUSED. Every save since leg 1 has passed the quick round on GitHub and then been turned away at the server: "FTP login refused: check the username and password secrets" (tried twice on 7 Dec 2026). The four settings exist; the name or the password in them does not match the host, or FTP is locked at the host. Only Clive can re-enter them (the repo on GitHub: Settings, Secrets and variables, Actions). Nothing is lost: the first save after it is fixed uploads everything. Until then the legs are built and walked on a local copy.
