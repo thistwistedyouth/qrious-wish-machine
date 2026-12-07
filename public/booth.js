@@ -101,6 +101,7 @@
     svg.appendChild(use);
     return svg;
   }
+  var SONG_NOTICE = 'Notice: you are being directed to work from the Department’s Subject Zero. All lyrics are provided for contemplation.';
   function doorBlock(label, item) {
     var box = el('div', 'door');
     box.appendChild(el('p', 'door-label', label));
@@ -110,6 +111,8 @@
     box.appendChild(p);
     var about = (TYPE_NAMES[item.type] || 'A page') + (item.teaser ? '. ' + item.teaser : '.');
     box.appendChild(el('p', 'door-about', about));
+    // Every song carries this notice, on the golden card and on an ordinary card alike. Clive's words.
+    if (item.type === 'song') { box.appendChild(el('p', 'door-notice', SONG_NOTICE)); }
     return box;
   }
   function again(card, label) {

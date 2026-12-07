@@ -47,13 +47,16 @@ for f in $pages $scripts; do
 done
 [ "$kept" -eq 0 ] && ok "No form, no request, no cookie, no storage, no analytics."
 
+# 4b. The reading page from the one stop stays off the live site, and the front page is the booth.
+if [ -f public/cards-to-check.html ] || [ -f public/check-data.js ]; then say "The reading page is back in public/. It was retired when the booth opened."; fi
+grep -q 'id="wish"' public/index.html 2>/dev/null && ok "The front page is the booth." || say "public/index.html is not the booth: it has no wish slot."
+
 # 5. No AI is called, ever.
 if grep -rEqi 'api\.anthropic|api\.openai|generativelanguage|/v1/(chat|messages|completions)' public; then say "Something in public/ calls an AI. The machine never does."; else ok "No AI is called."; fi
 
 # 6. Light: everything a visitor is sent stays under 200 kilobytes.
-#    (cards-to-check.html is Clive's reading page at the stop, not part of the booth.)
 size=0
-for f in $(find public -type f ! -name 'cards-to-check.html' ! -name '.htaccess'); do size=$(( size + $(wc -c < "$f") )); done
+for f in $(find public -type f ! -name '.htaccess'); do size=$(( size + $(wc -c < "$f") )); done
 if [ "$size" -lt 204800 ]; then ok "The machine weighs $(( (size + 512) / 1024 )) kilobytes (the most allowed is 200)."; else say "The machine weighs $(( size / 1024 )) kilobytes: over 200."; fi
 
 # 7. Nothing that looks like a key or a password.

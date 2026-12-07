@@ -1,4 +1,4 @@
-# Builds public/shelf.js, public/cards.js and public/check-data.js from build_spec.py and the harvest.
+# Builds public/shelf.js and public/cards.js, and retired/check-data.js (for the retired reading page), from build_spec.py and the harvest.
 # Usage, from the top of the repo: python -I -X utf8 tools/shelf/build.py tools/shelf public [--check-links]
 import sys, os, json, re, subprocess, concurrent.futures, importlib.util, datetime
 
@@ -144,7 +144,7 @@ credited_not_his = [{"title": clean(v["title"]), "url": v["url"]} for v in vids 
 check = {"built": today, "songs": songs, "creditedNotHis": credited_not_his, "sitesLeft": [list(x) for x in S.SITES_LEFT],
          "dropped": [{"title": i["title"], "url": i["url"], "code": linkreport.get(i["url"])} for i in dropped],
          "linksChecked": len(linkreport), "library": len(vids), "microbooksRead": len(books)}
-open(os.path.join(public, "check-data.js"), "w", encoding="utf-8", newline="\n").write("/* For cards-to-check.html only: what was found and what was left out. Taken off the live site when the booth opens. */\nvar WishCheck = " + json.dumps(check, ensure_ascii=False, indent=1) + ";\n")
+open(os.path.join(os.path.dirname(os.path.abspath(public)), "retired", "check-data.js"), "w", encoding="utf-8", newline="\n").write("/* For retired/cards-to-check.html only: what was found and what was left out. Not on the live site. */\nvar WishCheck = " + json.dumps(check, ensure_ascii=False, indent=1) + ";\n")
 
 nlines = sum(len(t["lines"]) for t in themes) + sum(len(c["lines"]) for c in common)
 narch = sum(1 for t in themes for l in t["lines"] if isinstance(l, dict)) + sum(1 for c in common for l in c["lines"] if isinstance(l, dict))

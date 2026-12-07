@@ -1,4 +1,4 @@
-/* For cards-to-check.html only: what was found and what was left out. Taken off the live site when the booth opens. */
+/* For retired/cards-to-check.html only: what was found and what was left out. Not on the live site. */
 var WishCheck = {
  "built": "7 Dec 2026",
  "songs": [

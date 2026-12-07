@@ -34,7 +34,7 @@ jobs:
 
       # The page carries the number of the save it was built from, so the live read can tell old from new.
       - name: Stamp the page with this save's number
-        run: for f in public/index.html public/booth.html; do if [ -f "$f" ]; then sed -i "s/BUILD_ID/${GITHUB_SHA}/" "$f"; fi; done
+        run: sed -i "s/BUILD_ID/${GITHUB_SHA}/" public/index.html
 
       - name: Upload waiting for the login
         if: env.HAS_LOGIN != 'true'

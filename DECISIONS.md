@@ -16,6 +16,9 @@ One line for each decision Clive made, with its date and his words. Read this be
 - 7 Dec 2026: Yes to all seven extras: a second door on every card, the "other rooms" directory, the filed wish ticket, bespoke cards for the most common wishes, a rare golden card, the booth knowing the hour, sound off by default.
 - 7 Dec 2026: THE STANDING YES, given by pasting the baton: "GO FAST onto the live site, nothing stored, the safety gate held to SAFE rules." One stop, after leg 3.
 - 7 Dec 2026: THE UPLOAD FOLDER. Asked "Shall I change the FTP_FOLDER setting on GitHub to ./ for you and run the upload again?", he said "Yes, change it". Done; the site went live at the front address.
+- 7 Dec 2026, his reply at the one stop: THE SONGS. "Songs are all mine". All 46 found are his. The 28 on the golden list stay; the 18 left off stay off (he did not ask for any by number).
+- 7 Dec 2026: THE SONG NOTICE. "perhaps add a warning that they are being directed to work from The departments subject zero. All lyrics are provided for contemplation..." Every song on a card now carries: "Notice: you are being directed to work from the Department's Subject Zero. All lyrics are provided for contemplation."
+- 7 Dec 2026: THE GATE. "leave the gate for the moment will rework that." The gate is left exactly as it is. A rework is his to start.
 
 ## Decided for Clive in the plan (each easy to undo)
 
@@ -39,10 +42,18 @@ Leg 3, 7 Dec 2026 (the full list, numbered D1 to D21, is on `public/cards-to-che
 - A 13TH THEME, MISSING SOMEONE. A wish about someone who has died or gone gets only gentle cards. The theme is marked `gentle` in `public/cards.js`: it wins on a single word, no common wish from another theme can answer it, and it never gets the golden card. The safety tests hold it to that.
 - THE SONGS ARE CHOSEN BY CHANNEL, not only by credit. 46 found, 28 on the golden list, 18 left off with reasons. TO CONFIRM.
 - CLIVE'S OWN LINES COME FROM HIS LINESWIPER MICROBOOKS (the clive-creative repo has no text yet). A card that uses one sends the reader on to that very book.
-- A SONG IS CREDITED AS PUBLISHED ("By Subject Zero"). Clive's name is nowhere on the booth.
+- A SONG IS CREDITED AS PUBLISHED ("By Subject Zero"), not by Clive's own name. (Corrected in leg 4: the footer of the page has said "A small machine by Clive Wilson" since leg 1, so his name is on the page, just not on the song credit.)
 - NO ADVICE ON LOOKS, WEIGHT OR HEALTH. Those common wishes get a kind reflection, no numbers, and "the booth is not a doctor".
 - THE SHELF IS 248 DOORS, over the plan's "80 to 200", inside the 200 kilobyte limit (the booth weighs about 156).
 - TIME 2 LEVEL UP IS LEFT OUT (an empty page).
 - THEME WORDS MATCH WHOLE WORDS (a star allows any ending), so "art" does not fire inside "start".
 - THE GATE GREW AGAIN: phrases for a wish that tells of being hit or touched, leading to the gentle card. Nothing was taken out.
 - THE BUILDER IS KEPT in `tools/shelf/`, with the lists it read, so the shelf can be rebuilt or refreshed.
+
+Leg 4, 7 Dec 2026:
+- THE WORDING OF THE SONG NOTICE is Clive's sentence with "Notice:" in front and "the Department's" spelled so. It shows under every song, on the golden card and on an ordinary card alike, including the two songs published as Qrious Zero and The QR Collective.
+- HIS REPLY WAS TAKEN AS THE GO for leg 4, as section 9 of the plan says ("go", or changes: anything not mentioned stays).
+- THE OLD ADDRESS `/booth.html` IS GONE (it was never linked). The booth is the front page.
+- THE READING PAGE IS KEPT in `retired/`, where it still opens on a computer and shows the cards as they are now.
+- THE DOOR'S STYLES stay in `public/style.css` (a few lines), so the retired door still looks right if it is ever wanted again.
+- THE FRONT PAGE CAN NOW BE FOUND BY SEARCH ENGINES: the "do not list me" mark came off when the booth opened.

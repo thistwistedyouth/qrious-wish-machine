@@ -230,7 +230,7 @@ a:hover { color: #fff; }
   .stage { padding-top: 2rem; }
 }
 
-/* ---------------- THE MACHINE (booth.html) ---------------- */
+/* ---------------- THE MACHINE (index.html, the front page) ---------------- */
 
 .sprite { position: absolute; }
 .machine .window { height: 9.6rem; }
@@ -410,6 +410,8 @@ a:hover { color: #fff; }
 .door-link a { padding: .15rem 0; }
 .icon { flex: none; width: 1.35rem; height: 1.35rem; margin-top: .22rem; color: #6b1023; }
 .door-about { margin: 0 !important; font-size: .93rem; color: var(--ink-soft); }
+.door-notice { margin: .45rem 0 0 !important; font-family: var(--mono); font-size: .72rem; line-height: 1.45; color: var(--ink-soft); }
+.card-golden .door-notice { color: #4d3a0b; }
 .smallprint {
   margin: .95rem 0 .9rem !important;
   padding-top: .65rem;
