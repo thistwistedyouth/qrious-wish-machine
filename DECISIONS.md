@@ -15,6 +15,7 @@ One line for each decision Clive made, with its date and his words. Read this be
 - 7 Dec 2026: HIS SONGS. Link to his Subject Zero songs, picked "judging by title".
 - 7 Dec 2026: Yes to all seven extras: a second door on every card, the "other rooms" directory, the filed wish ticket, bespoke cards for the most common wishes, a rare golden card, the booth knowing the hour, sound off by default.
 - 7 Dec 2026: THE STANDING YES, given by pasting the baton: "GO FAST onto the live site, nothing stored, the safety gate held to SAFE rules." One stop, after leg 3.
+- 7 Dec 2026: THE UPLOAD FOLDER. Asked "Shall I change the FTP_FOLDER setting on GitHub to ./ for you and run the upload again?", he said "Yes, change it". Done; the site went live at the front address.
 
 ## Decided for Clive in the plan (each easy to undo)
 
