@@ -30,6 +30,6 @@ Change it in `tools/shelf/build_spec.py`, then run the builder (see `tools/shelf
 ## Known issues
 
 - THE UPLOAD IS REFUSED: "FTP login refused" on every save since leg 1 (7 Dec 2026). The quick round passes; the server turns the login away.
-- THE PADLOCK: the host is not yet serving a certificate for theqriouswishmachine.com (7 Dec 2026), so a browser may warn before opening it. A setting at the host, not in this project.
+- THE PADLOCK is now in place (checked later on 7 Dec 2026). No longer an issue.
 - The live read at the end of the upload may say "not seen yet" while the name and its padlock are new. It never fails the run.
 - If the host's own holding page still shows after an upload, the upload went to the wrong folder: check the `FTP_FOLDER` entry.
