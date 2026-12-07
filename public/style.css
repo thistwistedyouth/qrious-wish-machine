@@ -1,0 +1,237 @@
+/* The Qrious Wish Machine. One stylesheet for the door and the booth.
+   Nothing is loaded from anywhere else: no fonts, no pictures. The booth is drawn here. */
+
+:root {
+  --night: #130a1c;
+  --night-2: #24122f;
+  --velvet: #7c1528;
+  --velvet-dark: #3d0712;
+  --velvet-light: #a8263f;
+  --brass: #c8a04a;
+  --brass-light: #f3dc93;
+  --brass-dark: #7a5c1e;
+  --wood: #2a160f;
+  --wood-2: #40231a;
+  --paper: #f5ecd6;
+  --paper-edge: #dccfae;
+  --ink: #2b1d14;
+  --ink-soft: #5b4636;
+  --glow: #86ead9;
+  --text: #f0e6d2;
+  --muted: #c2b299;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: "Courier New", ui-monospace, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--text);
+  background-color: var(--night);
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 244, 214, .7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 9%, rgba(255, 244, 214, .6) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 67% 31%, rgba(255, 244, 214, .5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 44%, rgba(255, 244, 214, .45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 58%, rgba(255, 244, 214, .5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 7% 71%, rgba(255, 244, 214, .4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 48% 86%, rgba(255, 244, 214, .45) 50%, transparent 51%),
+    radial-gradient(ellipse at 50% 0%, var(--night-2), var(--night) 70%);
+  background-attachment: fixed;
+}
+
+a { color: var(--brass-light); text-underline-offset: .18em; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; border-radius: 3px; }
+
+.skip {
+  position: absolute; left: -999rem; top: 0;
+  background: var(--paper); color: var(--ink); padding: .5rem .9rem; z-index: 10;
+}
+.skip:focus { left: .5rem; top: .5rem; }
+
+.stage {
+  width: 100%;
+  max-width: 31rem;
+  margin: 0 auto;
+  padding: 1.1rem .9rem 2.5rem;
+}
+
+/* THE BOOTH: a wooden cabinet with an arched top, brass trim and a row of warm bulbs. */
+.booth {
+  position: relative;
+  padding: 1.5rem 1.05rem 1.3rem;
+  border: 3px solid var(--brass);
+  border-radius: 46% 46% 1.1rem 1.1rem / 5.5rem 5.5rem 1.1rem 1.1rem;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .13) 0 2px, transparent 2px 13px),
+    linear-gradient(180deg, var(--wood-2), var(--wood) 62%, #1c0e09);
+  box-shadow:
+    inset 0 0 0 4px #1a0c07,
+    inset 0 0 0 6px var(--brass-dark),
+    0 0 3.5rem rgba(243, 190, 100, .13),
+    0 1.6rem 2.5rem rgba(0, 0, 0, .55);
+}
+
+.marquee { text-align: center; padding: .5rem 1.6rem 0; }
+.marquee-over {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.marquee h1 {
+  margin: .15rem 0 .5rem;
+  font-size: clamp(1.55rem, 7.4vw, 2.15rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--brass-light);
+  text-shadow: 0 0 .9rem rgba(243, 200, 110, .5), 0 2px 0 #1a0c07;
+}
+.marquee h1 small {
+  display: block;
+  font-size: .5em;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: .08em;
+  color: var(--text);
+  text-shadow: none;
+}
+
+.bulbs {
+  height: 14px;
+  margin: 0 .2rem .75rem;
+  background: radial-gradient(circle at 50% 50%, #fff6d6 0 2.5px, #f1b64a 3.5px, rgba(241, 182, 74, .35) 5.5px, transparent 6.5px) 0 0 / 22px 14px space no-repeat;
+  animation: bulbs 3.6s ease-in-out infinite alternate;
+}
+@keyframes bulbs { from { opacity: .62; } to { opacity: 1; } }
+
+/* THE WINDOW: arched glass, velvet curtains either side, the ball inside. */
+.window {
+  position: relative;
+  height: 12.5rem;
+  overflow: hidden;
+  border: 3px solid var(--brass);
+  border-radius: 50% 50% .5rem .5rem / 3.6rem 3.6rem .5rem .5rem;
+  background: radial-gradient(ellipse at 50% 62%, #2c4a55 0%, #1b2338 45%, #0e0a18 100%);
+  box-shadow: inset 0 0 0 2px #1a0c07, inset 0 0 2.5rem rgba(0, 0, 0, .8);
+}
+.curtain {
+  position: absolute; top: 0; bottom: 0;
+  width: 51%;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .5), transparent 28%, transparent 80%, rgba(0, 0, 0, .45)),
+    repeating-linear-gradient(90deg, var(--velvet-dark) 0 9px, var(--velvet) 9px 17px, var(--velvet-light) 17px 21px, var(--velvet) 21px 30px);
+  transition: transform .9s cubic-bezier(.5, 0, .2, 1);
+}
+.curtain-l { left: 0; transform-origin: left center; box-shadow: 6px 0 12px rgba(0, 0, 0, .5); }
+.curtain-r { right: 0; transform-origin: right center; box-shadow: -6px 0 12px rgba(0, 0, 0, .5); }
+.window.is-open .curtain { transform: scaleX(.36); }
+.valance {
+  position: absolute; left: 0; right: 0; top: 0; height: 2.1rem; z-index: 2;
+  background:
+    radial-gradient(circle at 50% 0, var(--velvet) 0 1.05rem, transparent 1.1rem) 0 .95rem / 2.1rem 1.2rem repeat-x,
+    linear-gradient(180deg, var(--velvet-dark), var(--velvet) 1rem, transparent 1rem);
+  background-position: center .95rem, 0 0;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .5));
+}
+
+.hang-sign {
+  position: absolute; left: 50%; top: 52%; z-index: 3;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  padding: .55rem 1rem .5rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--paper-edge);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .55);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: .95rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+}
+.hang-sign::before, .hang-sign::after {
+  content: ""; position: absolute; bottom: 100%; width: 1px; height: 4.2rem; background: rgba(245, 236, 214, .55);
+}
+.hang-sign::before { left: 18%; transform: rotate(7deg); transform-origin: bottom; }
+.hang-sign::after { right: 18%; transform: rotate(-7deg); transform-origin: bottom; }
+
+/* PAPER: the notice on the door, and later every card the booth prints. */
+.paper {
+  position: relative;
+  margin: 1.1rem 0 0;
+  padding: 1.15rem 1.15rem 1.05rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .5), transparent 3rem),
+    var(--paper);
+  color: var(--ink);
+  border-radius: 3px;
+  box-shadow: 0 .6rem 1.2rem rgba(0, 0, 0, .5), inset 0 0 0 1px var(--paper-edge);
+}
+.paper a { color: #6b1023; font-weight: 700; }
+.paper a:hover { color: #000; }
+.paper :focus-visible { outline-color: #6b1023; }
+.paper h2 {
+  margin: .2rem 0 .6rem;
+  font-size: 1.32rem;
+  line-height: 1.2;
+}
+.paper p { margin: 0 0 .75rem; }
+.paper p:last-child { margin-bottom: 0; }
+.ref {
+  margin: 0 0 .35rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px dashed var(--ink-soft);
+  font-family: var(--mono);
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.signed {
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: var(--ink-soft);
+}
+
+.promise {
+  margin: .9rem 0 0;
+  text-align: center;
+  font-size: .95rem;
+  font-style: italic;
+  color: var(--brass-light);
+}
+
+.meanwhile { margin: 1.4rem .3rem 0; text-align: center; }
+
+.foot {
+  max-width: 31rem;
+  margin: 0 auto;
+  padding: 0 1.1rem 2.2rem;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.foot p { margin: 0 0 .4rem; }
+
+@media (min-width: 60rem) {
+  .stage { padding-top: 2rem; }
+}
+
+/* Anyone whose device asks for less motion gets a booth that holds still. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .bulbs { opacity: .9; }
+}

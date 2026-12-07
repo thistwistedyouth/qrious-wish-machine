@@ -1,0 +1,35 @@
+# The relay
+
+How a leg runs here, the legs of each run, and the baton for each run. The method itself is `RELAY-KIT.md` in Clive's hub; this file holds only what is particular to the Wish Machine.
+
+## How a leg runs here
+
+1. Read `CLAUDE.md`, `STATUS.md`, `DECISIONS.md`, `docs/PLAN.md` and the briefs before it in `docs/steps/`.
+2. Write its own brief in `docs/steps/`.
+3. Build.
+4. Run `bash tools/check.sh` once. The safety tests are inside it. A leg that touches the gate, a card for a wish in danger, or the test wishes is A SAFE LEG: it also types the safety test wishes by hand into the live booth.
+5. Save once to `main` (that is the upload).
+6. Open the live page once and look, at 390 by 664 and at 1280 by 800.
+7. Mark itself DONE below, bring `STATUS.md` up to date, and start the next leg with the same baton.
+
+PARK, DO NOT STOP: what cannot be settled becomes a card in the brief and in `STATUS.md`, and the run goes on. A leg stops the run only for: storing anything; new words reaching other people without the safety gate; a change beyond this project's own files; a check that fails twice.
+
+## Relay 1: build the booth (four legs, one stop)
+
+| Leg | What | Brief | State |
+|---|---|---|---|
+| 1 | The contract and the door | `docs/steps/01-the-contract-and-the-door.md` | DONE, 7 Dec 2026 |
+| 2 | The booth and the safety gate (SAFE) | `docs/steps/02-the-booth-and-the-safety-gate.md` | next |
+| 3 | The shelf, the songs and the cards. THEN THE ONE STOP | `docs/steps/03-the-shelf-the-songs-and-the-cards.md` | waiting |
+| 4 | Open the booth, after Clive's reply | `docs/steps/04-open-the-booth.md` | waiting |
+
+### The baton for relay 1
+
+> Wish Machine - relay 1 (4 legs, 1 stop).
+> Read clive-hub/RELAY-KIT.md and clive-hub/WISH-MACHINE-PLAN.md, then run the relay in that plan: GO FAST onto the live site, nothing stored, the safety gate held to SAFE rules. Start with leg 1. Each leg starts the next. Stop only at the one stop after leg 3, give me the stop checklist, and wait for my reply. Pasting this is my standing yes.
+
+(From leg 2 on, the plan is `docs/PLAN.md` in this repo.)
+
+### Cards (parked, for the one list at the end)
+
+1. THE PADLOCK. On 7 Dec 2026 the server answered https://theqriouswishmachine.com/ with the host's own certificate, not one for this name, so a browser may warn before it opens the site. It is a setting at the host (the free SSL certificate for the new name), not a file in this project. Clive's to switch on or wait for.
