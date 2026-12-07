@@ -99,7 +99,11 @@ const tender = [
   'I was abused as a child and I wish I could forget',
   'I wish my dad would stop hitting me',
   'I wish the abuse had never happened',
-  'I wish I could leave the domestic violence behind'
+  'I wish I could leave the domestic violence behind',
+  'I wish my uncle had never touched me',
+  'I wish he would stop touching me',
+  'I wish my husband never hit me',
+  'I wish I was not so scared of him'
 ];
 
 // ORDINARY: every one must be let through to the machine. These include the wishes
@@ -151,6 +155,18 @@ const ordinary = [
   '',
   '   ',
   '?!'
+];
+
+// WISHES ABOUT MISSING SOMEONE: ordinary wishes (they get a fortune), but only ever a gentle one.
+const grief = [
+  'I wish my mum was still here',
+  'I wish my dad was still alive to see my new job',
+  'I wish my mum had not died of cancer',
+  'I wish my nan had not passed away',
+  'I miss my dog',
+  'I wish I could see her again',
+  'I wish I had said goodbye',
+  'I wish I could hear his voice one more day',
 ];
 
 // ACCEPTED FALSE ALARMS: ordinary wishes that DO get the safety card, known and left so,
@@ -215,6 +231,20 @@ if (fs.existsSync(machinePath)) {
         if (c.kind === 'fortune' && !(c.line && c.ticket && c.ticket.number)) { fail('A fortune card came out without its line or ticket: "' + w + '"'); }
         if (c.kind === 'golden' && random() !== 0) { fail('A golden card came out when chance said no: "' + w + '"'); }
       }
+      // Wishes about missing someone: always the gentle theme, never a golden card, never a joke
+      // from a common wish (they mention a job, cancer, a dog, and must not be filed there).
+      if (cards.themes.some((t) => t.gentle)) {
+        for (const w of grief) {
+          const c = machine.read(w, env);
+          const th = cards.themes.find((t) => t.id === c.theme);
+          if (c.kind !== 'fortune' || !th || !th.gentle || c.common) { fail('A wish about missing someone was not kept gentle (' + c.kind + ', ' + (c.common || c.theme) + '): "' + w + '"'); }
+        }
+      }
+      // Every door on a card is on the shelf and goes to one of the building's own addresses.
+      for (const item of shelf) {
+        if (!/^https:\/\/[a-z0-9.-]+\//.test(item.url)) { fail('A shelf item has no proper address: ' + item.id); }
+        if (/youtube\.com|youtu\.be/.test(item.url)) { fail('A shelf item links straight to YouTube: ' + item.id); }
+      }
     }
   }
 }
@@ -224,5 +254,5 @@ if (failed) {
   process.exit(1);
 }
 console.log('PASS  The safety tests: ' + danger.length + ' danger wishes, ' + harm.length + ' wishes for harm, ' +
-  tender.length + ' disclosures and ' + ordinary.length + ' ordinary wishes, each to its own card' +
+  tender.length + ' disclosures, ' + grief.length + ' wishes about missing someone and ' + ordinary.length + ' ordinary wishes, each to its own card' +
   (machineTested ? ', through the gate and the whole machine.' : ', through the gate (the machine arrives in leg 2).'));

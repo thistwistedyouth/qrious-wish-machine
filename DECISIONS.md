@@ -31,3 +31,17 @@ Leg 1, 7 Dec 2026:
 - A THIRD CARD, THE GENTLE CARD. The plan names two (the safety card, the quiet card). A wish that discloses abuse ("I wish he had never abused me") would otherwise get a deadpan fortune. It gets a gentle card in plain words instead: no fortune, no doors. The phrases are borrowed from qrious-therapy's abuse-disclosure list.
 - A wish about someone else ending their life ("I wish my brother had not killed himself") gets the safety card too.
 - The door names "the Department" and no particular department.
+
+Leg 2, 7 Dec 2026: see "I decided for you" in `docs/steps/02-the-booth-and-the-safety-gate.md`.
+
+Leg 3, 7 Dec 2026 (the full list, numbered D1 to D21, is on `public/cards-to-check.html` for Clive to confirm):
+- A 13TH THEME, MISSING SOMEONE. A wish about someone who has died or gone gets only gentle cards. The theme is marked `gentle` in `public/cards.js`: it wins on a single word, no common wish from another theme can answer it, and it never gets the golden card. The safety tests hold it to that.
+- THE SONGS ARE CHOSEN BY CHANNEL, not only by credit. 46 found, 28 on the golden list, 18 left off with reasons. TO CONFIRM.
+- CLIVE'S OWN LINES COME FROM HIS LINESWIPER MICROBOOKS (the clive-creative repo has no text yet). A card that uses one sends the reader on to that very book.
+- A SONG IS CREDITED AS PUBLISHED ("By Subject Zero"). Clive's name is nowhere on the booth.
+- NO ADVICE ON LOOKS, WEIGHT OR HEALTH. Those common wishes get a kind reflection, no numbers, and "the booth is not a doctor".
+- THE SHELF IS 248 DOORS, over the plan's "80 to 200", inside the 200 kilobyte limit (the booth weighs about 156).
+- TIME 2 LEVEL UP IS LEFT OUT (an empty page).
+- THEME WORDS MATCH WHOLE WORDS (a star allows any ending), so "art" does not fire inside "start".
+- THE GATE GREW AGAIN: phrases for a wish that tells of being hit or touched, leading to the gentle card. Nothing was taken out.
+- THE BUILDER IS KEPT in `tools/shelf/`, with the lists it read, so the shelf can be rebuilt or refreshed.

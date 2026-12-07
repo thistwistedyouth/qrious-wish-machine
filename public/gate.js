@@ -142,7 +142,12 @@
     'abused me', 'raped me', 'molested me', 'assaulted me', 'groomed me',
     'stop abusing', 'been abused', 'been raped', 'being abused', 'the abuse', 'my rapist',
     'hitting me', 'stop hurting me', 'stopped hurting me', 'beating me',
-    'raped', 'molested', 'sexually abused', 'sexual abuse', 'sexually assaulted', 'sexual assault'
+    'raped', 'molested', 'sexually abused', 'sexual abuse', 'sexually assaulted', 'sexual assault',
+    'never touched me', 'hadnt touched me', 'had not touched me', 'touched me when i was', 'touching me',
+    'he hits me', 'she hits me', 'he hit me', 'she hit me', 'never hit me', 'not hit me', 'didnt hit me',
+    'hadnt hit me', 'wouldnt hit me', 'hit me again',
+    'beats me up', 'beat me up', 'he hurts me', 'she hurts me', 'scared of him', 'scared of her',
+    'afraid of him', 'afraid of her', 'frightened of him', 'frightened of her'
   ];
 
   // The wish as the gate reads it: lower case, apostrophes gone ("don't" becomes "dont"),

@@ -39,8 +39,14 @@
   // The wish as words: " i wish i had more time ". The gate's own tidy, so both read alike.
   function words(wish) { return gate.tidy(wish); }
 
+  // Is this word or phrase in the wish? A whole word, or the word with an s on the end
+  // ("friend" finds "friends" but "art" does not find "article"). A star at the end
+  // means any ending: "chang*" finds change, changed and changing.
   function holds(t, phrase) {
-    return t.indexOf(' ' + gate.tidy(phrase).trim()) !== -1;
+    var open = phrase.charAt(phrase.length - 1) === '*';
+    var p = ' ' + gate.tidy(open ? phrase.slice(0, -1) : phrase).trim();
+    if (open) { return t.indexOf(p) !== -1; }
+    return t.indexOf(p + ' ') !== -1 || t.indexOf(p + 's ') !== -1;
   }
 
   // A made-up number from the wish and the time. It looks official. It is never stored.
@@ -97,12 +103,14 @@
   }
 
   // The theme whose words appear most in the wish. A tie goes to the earlier theme.
+  // A theme marked gentle (missing someone) wins as soon as one of its words is there.
   // No word found: the last theme in the list, which is "anything else".
   function themeFor(t, cards) {
     var best = null, bestScore = 0;
     for (var i = 0; i < cards.themes.length; i++) {
       var th = cards.themes[i], score = 0;
       for (var j = 0; j < (th.words || []).length; j++) { if (holds(t, th.words[j])) { score++; } }
+      if (score > 0 && th.gentle) { return th; }   // a gentle theme wins on a single word
       if (score > bestScore) { best = th; bestScore = score; }
     }
     return best || cards.themes[cards.themes.length - 1];
@@ -148,7 +156,12 @@
     var on = switches(env);
     var number = ticketNumber(wish, now);
 
-    if (on.golden && random() < GOLDEN_ODDS) {
+    // A theme marked gentle (a wish about missing someone) comes before everything else:
+    // no golden card, and no common wish from another theme, so grief is never answered with a joke.
+    var felt = themeFor(t, cards);
+    var gentle = !!felt.gentle;
+
+    if (on.golden && !gentle && random() < GOLDEN_ODDS) {
       var songs = onShelf(shelf, function (it) { return it.type === 'song' && it.golden; });
       var song = pick(songs, random);
       if (song) {
@@ -157,17 +170,24 @@
     }
 
     var common = on.common ? commonFor(t, cards) : null;
-    var theme = common ? themeById(cards, common.theme) : themeFor(t, cards);
-    var line = common ? pick(common.lines || [common.line], random, env.last) : pick(theme.lines, random, env.last);
-    var reading = (common && common.book && byId(shelf, common.book)) || readingFor(theme, shelf, random);
+    if (gentle && common && common.theme !== felt.id) { common = null; }
+    var theme = common ? themeById(cards, common.theme) : felt;
+    // A line is either plain words, or { t: the words, b: the microbook on the shelf it came from }.
+    var chosen = pick(common ? common.lines : theme.lines, random, env.last);
+    var line = chosen && chosen.t ? chosen.t : chosen;
+    // A line from one of Clive's microbooks continues in that very book.
+    var source = chosen && chosen.b ? byId(shelf, chosen.b) : null;
+    var reading = source || (common && common.book && byId(shelf, common.book)) || readingFor(theme, shelf, random);
     var door = (common && common.door && byId(shelf, common.door)) || doorFor(theme, shelf, random, reading);
 
     var card = {
       kind: 'fortune',
       ticket: { number: number, filed: (common && common.filed) || theme.label },
       line: line,
+      picked: chosen,
       theme: theme.id
     };
+    if (source) { card.fromBook = true; }
     if (common) { card.common = common.id; }
     if (reading) { card.reading = reading; }
     if (door && door !== reading) { card.door = door; }

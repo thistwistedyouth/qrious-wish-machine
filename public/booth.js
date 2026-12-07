@@ -180,7 +180,7 @@
     if (t) { c.appendChild(t); }
     c.appendChild(el('p', 'fortune', card.line));
     if (card.hour) { c.appendChild(el('p', 'hour', card.hour)); }
-    if (card.reading) { c.appendChild(doorBlock('Your reading continues:', card.reading)); }
+    if (card.reading) { c.appendChild(doorBlock(card.fromBook ? 'Your reading continues, in the book that line came from:' : 'Your reading continues:', card.reading)); }
     if (card.door) { c.appendChild(doorBlock('Another door:', card.door)); }
     c.appendChild(el('p', 'smallprint', 'This fortune is non-binding. The Department accepts no liability for doors you then walk through.'));
     again(c);
@@ -243,7 +243,7 @@
       return;
     }
 
-    lastLine = card.line || null;
+    lastLine = card.picked || null;
     var golden = card.kind === 'golden';
     var deliver = function () {
       busy = false;

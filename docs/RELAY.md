@@ -20,8 +20,8 @@ PARK, DO NOT STOP: what cannot be settled becomes a card in the brief and in `ST
 |---|---|---|---|
 | 1 | The contract and the door | `docs/steps/01-the-contract-and-the-door.md` | DONE, 7 Dec 2026 (saved; not live, see card 2) |
 | 2 | The booth and the safety gate (SAFE) | `docs/steps/02-the-booth-and-the-safety-gate.md` | DONE, 7 Dec 2026 (built and walked on a local copy; not live, see card 2) |
-| 3 | The shelf, the songs and the cards. THEN THE ONE STOP | `docs/steps/03-the-shelf-the-songs-and-the-cards.md` | next |
-| 4 | Open the booth, after Clive's reply | `docs/steps/04-open-the-booth.md` | waiting |
+| 3 | The shelf, the songs and the cards. THEN THE ONE STOP | `docs/steps/03-the-shelf-the-songs-and-the-cards.md` | DONE, 7 Dec 2026 (built and walked on a local copy; not live, see card 2). THE RUN IS STOPPED HERE, waiting for Clive |
+| 4 | Open the booth, after Clive's reply | `docs/steps/04-open-the-booth.md` | waiting for Clive's reply to the stop checklist |
 
 ### The baton for relay 1
 
@@ -34,3 +34,8 @@ PARK, DO NOT STOP: what cannot be settled becomes a card in the brief and in `ST
 
 1. THE PADLOCK. On 7 Dec 2026 the server answered https://theqriouswishmachine.com/ with the host's own certificate, not one for this name, so a browser may warn before it opens the site. It is a setting at the host (the free SSL certificate for the new name), not a file in this project. Clive's to switch on or wait for.
 2. THE UPLOAD IS REFUSED. Every save since leg 1 has passed the quick round on GitHub and then been turned away at the server: "FTP login refused: check the username and password secrets" (tried twice on 7 Dec 2026). The four settings exist; the name or the password in them does not match the host, or FTP is locked at the host. Only Clive can re-enter them (the repo on GitHub: Settings, Secrets and variables, Actions). Nothing is lost: the first save after it is fixed uploads everything. Until then the legs are built and walked on a local copy.
+3. THE SONGS TO CONFIRM. 46 songs in the Qrious Therapy library look like Clive's: every video published by the Subject Zero channel, plus The Department of Qrious Threads and The Art of Suffering. The credit line alone ("Qrious Zero") found only a handful. 28 are on the golden list; 18 are left off, each with a reason (strong language, drugs, politics, marked sensitive, names another artist, a double). All 46 are numbered G1 to G46 on `public/cards-to-check.html` for Clive to say yes or no to.
+4. NO POEMS OR LYRICS IN CLIVE-CREATIVE YET. That repo holds five short README files and no text. So every one of Clive's own lines on the cards (66 of them) is from the opening of one of his LineSwiper microbooks, as published. When the poems and lyrics are in that repo, a later run can add them.
+5. TIME 2 LEVEL UP IS EMPTY. time2levelup.co.uk opens to a page with a title and nothing else (7 Dec 2026). Left off the shelf and out of the directory, which now lists eleven rooms.
+6. QRIOUS THREADS AND ONE READER. qriousthreads.com opens in a browser and for the link checker, but one stricter reader refused its certificate on 7 Dec 2026. Kept on the shelf. Worth a glance at the host if a visitor ever reports a warning.
+7. THE BOOTH IS NOT YET WALKED LIVE. Because of card 2, legs 2 and 3 were walked on a local copy. The live walk (and the safety wishes typed by hand into the live booth) is owed as soon as the upload works, and again in leg 4.

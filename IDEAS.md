@@ -9,3 +9,6 @@ Parked, one line each. Never acted on unless Clive says.
 - A "refresh the shelf" relay, run now and then.
 - A note of this build on qriouscoding.com as a quick project, with Clive's screenshots.
 - A name and a face for the teller.
+- When clive-creative holds his poems and lyrics, add lines from them to the cards.
+- Put Time 2 Level Up back in the directory and on the shelf once the site has something on it.
+- A common wish for exams and school ("pass my exams"), and one for the weather.
