@@ -49,6 +49,8 @@ A save to `main` is live within a few minutes: GitHub runs `bash tools/check.sh`
 | `docs/diary/` | The project's own diary |
 | `docs/BRIEF.md`, `docs/REPORT.md` | The blank brief, and the shape of every report |
 | `public/` | The live site |
+| `retired/` | What was replaced: THE DOOR, and the reading page from the one stop |
+| `tools/shelf/` | How the shelf and the cards are built; change a card here |
 | `public/gate.js` | THE SAFETY GATE |
 | `public/switches.js` | A switch for every part (from leg 2) |
 | `tools/check.sh`, `tools/safety-test.js` | The quick round, and the safety tests inside it |
