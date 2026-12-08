@@ -43,6 +43,7 @@ A save to `main` is live within a few minutes: GitHub runs `bash tools/check.sh`
 | `STATUS.md` | Now, next, what waits for Clive, known issues |
 | `DECISIONS.md` | One line per decision, in his words |
 | `IDEAS.md` | Parked ideas |
+| `PARTS.md` | What this project offers other builds, one line each; the garage on qriouscoding.com reads it. Keep a part's line true when it changes |
 | `docs/PLAN.md` | The plan |
 | `docs/RELAY.md` | How a leg runs here, the legs, the baton |
 | `docs/steps/` | One brief for each leg |
